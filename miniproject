@@ -1,0 +1,125 @@
+laptop = 0
+phone = 0
+tablet = 0
+
+while True:
+    print("1. Xem bao cao ton kho")
+    print("2. Nhap kho")
+    print("3. Xuat kho")
+    print("4. Canh bao hang ton kho thap")
+    print("5. Thoat")
+
+    choice = input("Nhap lua chon: ")
+
+    if choice == "1":
+        print("Laptop:", laptop)
+        print("Phone:", phone)
+        print("Tablet:", tablet)
+
+        print("Bieu do ton kho:")
+
+        print("Laptop (" + str(laptop) + "): ", end="")
+        for i in range(laptop):
+            print("*", end="")
+        print()
+
+        print("Phone (" + str(phone) + "): ", end="")
+        for i in range(phone):
+            print("*", end="")
+        print()
+
+        print("Tablet (" + str(tablet) + "): ", end="")
+        for i in range(tablet):
+            print("*", end="")
+        print()
+
+    elif choice == "2":
+        print("\n1. Laptop")
+        print("2. Phone")
+        print("3. Tablet")
+
+        product = input("Chon mat hang can nhap: ")
+
+        while True:
+            quantity = int(input("Nhap so luong can them: "))
+
+            if quantity < 0:
+                print("So luong khong hop le, vui long nhap lai!")
+            else:
+                break
+
+        if product == "1":
+            laptop += quantity
+            print("Nhap kho Laptop thanh cong!")
+
+        elif product == "2":
+            phone += quantity
+            print("Nhap kho Phone thanh cong!")
+
+        elif product == "3":
+            tablet += quantity
+            print("Nhap kho Tablet thanh cong!")
+
+        else:
+            print("Lua chon khong hop le!")
+
+    elif choice == "3":
+        print("\n1. Laptop")
+        print("2. Phone")
+        print("3. Tablet")
+
+        product = input("Chon mat hang can xuat: ")
+
+        while True:
+            quantity = int(input("Nhap so luong can xuat: "))
+
+            if quantity < 0:
+                print("So luong khong hop le, vui long nhap lai!")
+            else:
+                break
+
+        if product == "1":
+            if quantity > laptop:
+                print("Khong du hang")
+            else:
+                laptop -= quantity
+                print("Xuat kho Laptop thanh cong!")
+
+        elif product == "2":
+            if quantity > phone:
+                print("Khong du hang")
+            else:
+                phone -= quantity
+                print("Xuat kho Phone thanh cong!")
+
+        elif product == "3":
+            if quantity > tablet:
+                print("Khong du hang")
+            else:
+                tablet -= quantity
+                print("Xuat kho Tablet thanh cong!")
+
+        else:
+            print("Lua chon khong hop le!")
+
+
+    elif choice == "4":
+        print("\n===== CANH BAO TON KHO =====")
+
+        if laptop < 10:
+            print("[CANH BAO] Laptop sap het (Chi con", laptop, "san pham)")
+
+        if phone < 10:
+            print("[CANH BAO] Phone sap het (Chi con", phone, "san pham)")
+
+        if tablet < 10:
+            print("[CANH BAO] Tablet sap het (Chi con", tablet, "san pham)")
+
+
+    elif choice == "5":
+        print("Da thoat chuong trinh!")
+        break
+
+
+    else:
+        print("Lua chon khong hop le, vui long nhap lai!")
